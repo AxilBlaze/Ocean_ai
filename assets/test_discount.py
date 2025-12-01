@@ -8,11 +8,13 @@ import time
 driver = webdriver.Chrome()
 
 try:
-    # Navigate to the checkout page
-    driver.get(r"D:\ocean ai\assets\checkout.html")  # Update with the correct path to the HTML file
+    # Open the target HTML page
+    driver.get(r"D:\Projects\ocean_ai\assets\checkout.html")  # Update with the correct path to the HTML file
+
+    # Wait for the page to load
+    WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, "discount-code")))
 
     # Test Case: Apply `SAVE15` Discount Code
-    # Pre-condition: Subtotal is $335.00
     discount_input = driver.find_element(By.ID, "discount-code")
     apply_button = driver.find_element(By.ID, "apply-discount")
 
@@ -22,58 +24,60 @@ try:
     apply_button.click()
 
     # Wait for the discount to be applied
-    WebDriverWait(driver, 10).until(
-        EC.text_to_be_present_in_element((By.ID, "discount-message"), "Coupon applied successfully!")
-    )
+    time.sleep(1)  # Simple wait, replace with WebDriverWait if needed
 
-    # Verify the discount is 15% of $335.00
-    expected_discount = 335.00 * 0.15
+    # Verify the discount is applied
     discount_amount = driver.find_element(By.ID, "discount-amount").text
-    assert discount_amount == f"-${expected_discount:.2f}", "SAVE15 discount not applied correctly"
+    assert discount_amount == "-$50.25", f"Expected discount amount to be -$50.25, but got {discount_amount}"
 
     # Test Case: Apply `WELCOME10` Discount Code
-    # Pre-condition: Subtotal is $335.00
     discount_input.clear()
     discount_input.send_keys("WELCOME10")
     apply_button.click()
 
     # Wait for the discount to be applied
-    WebDriverWait(driver, 10).until(
-        EC.text_to_be_present_in_element((By.ID, "discount-message"), "Invalid coupon code.")
-    )
+    time.sleep(1)
+
+    # Verify the discount is applied
+    discount_amount = driver.find_element(By.ID, "discount-amount").text
+    assert discount_amount == "-$10.00", f"Expected discount amount to be -$10.00, but got {discount_amount}"
+
+    # Test Case: Apply Discount Code with Subtotal Less Than $50
+    # For this test, we adjust the subtotal in the JavaScript to be $50 or less
+    driver.execute_script("subtotal = 40.00; updateTotal();")
+    
+    discount_input.clear()
+    discount_input.send_keys("WELCOME10")
+    apply_button.click()
+
+    # Wait for the error message
+    time.sleep(1)
+
+    # Verify the error message
+    discount_msg = driver.find_element(By.ID, "discount-message").text
+    assert discount_msg == "Invalid coupon code.", f"Expected error message, but got {discount_msg}"
+
+    # Restore subtotal for subsequent tests
+    driver.execute_script("subtotal = 335.00; updateTotal();")
 
     # Test Case: Apply Multiple Discount Codes
-    # Pre-condition: Subtotal is $335.00
     discount_input.clear()
     discount_input.send_keys("SAVE15")
     apply_button.click()
 
     # Wait for the discount to be applied
-    WebDriverWait(driver, 10).until(
-        EC.text_to_be_present_in_element((By.ID, "discount-message"), "Coupon applied successfully!")
-    )
+    time.sleep(1)
 
-    # Attempt to apply `WELCOME10`
     discount_input.clear()
     discount_input.send_keys("WELCOME10")
     apply_button.click()
 
-    # Verify that the second discount code is not applied
-    discount_message = driver.find_element(By.ID, "discount-message").text
-    assert discount_message == "Invalid coupon code.", "Multiple discount codes applied incorrectly"
+    # Wait for the discount to be applied
+    time.sleep(1)
 
-    # Test Case: Apply `WELCOME10` Discount Code with Subtotal Less Than $50
-    # Pre-condition: Subtotal is $335.00, but we will simulate a lower subtotal
-    # Simulate a lower subtotal by manually setting the discount to $285.00
-    driver.execute_script("document.getElementById('subtotal').textContent = '$45.00';")
-    discount_input.clear()
-    discount_input.send_keys("WELCOME10")
-    apply_button.click()
-
-    # Verify that the discount is not applied
-    WebDriverWait(driver, 10).until(
-        EC.text_to_be_present_in_element((By.ID, "discount-message"), "Invalid coupon code.")
-    )
+    # Verify only the last discount is applied
+    discount_amount = driver.find_element(By.ID, "discount-amount").text
+    assert discount_amount == "-$10.00", f"Expected discount amount to be -$10.00, but got {discount_amount}"
 
 finally:
     # Close the WebDriver

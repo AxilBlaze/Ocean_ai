@@ -281,63 +281,73 @@
                 </div>
             </div>
 
-            <button type="submit" form="checkout-form" class="btn-primary" id="pay-now">Pay Now $335.00</button>
-        </div>
-    </div>
+            <script>
+                // Simple logic to make the page interactive for testing
+                let subtotal = 335.00;
+                let shipping = 0;
+                let discount = 0;
 
-    <script>
-        // Simple logic to make the page interactive for testing
-        const subtotal = 335.00;
-        let shipping = 0;
-        let discount = 0;
+                const shippingRadios = document.querySelectorAll('input[name="shipping"]');
+                const shippingCostEl = document.getElementById('shipping-cost');
+                const totalEl = document.getElementById('total-amount');
+                const payBtn = document.getElementById('pay-now');
+                const discountInput = document.getElementById('discount-code');
+                const applyDiscountBtn = document.getElementById('apply-discount');
+                const discountMsg = document.getElementById('discount-message');
+                const discountAmountEl = document.getElementById('discount-amount');
 
-        const shippingRadios = document.querySelectorAll('input[name="shipping"]');
-        const shippingCostEl = document.getElementById('shipping-cost');
-        const totalEl = document.getElementById('total-amount');
-        const payBtn = document.getElementById('pay-now');
-        const discountInput = document.getElementById('discount-code');
-        const applyDiscountBtn = document.getElementById('apply-discount');
-        const discountMsg = document.getElementById('discount-message');
-        const discountAmountEl = document.getElementById('discount-amount');
-
-        function updateTotal() {
-            const total = subtotal + shipping - discount;
-            totalEl.textContent = '$' + total.toFixed(2);
-            payBtn.textContent = 'Pay Now $' + total.toFixed(2);
-        }
-
-        shippingRadios.forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                if (e.target.value === 'express') {
-                    shipping = 10;
-                    shippingCostEl.textContent = '$10.00';
-                } else {
-                    shipping = 0;
-                    shippingCostEl.textContent = '$0.00';
+                function updateTotal() {
+                    const total = subtotal + shipping - discount;
+                    totalEl.textContent = '$' + total.toFixed(2);
+                    payBtn.textContent = 'Pay Now $' + total.toFixed(2);
                 }
-                updateTotal();
-            });
-        });
 
-        applyDiscountBtn.addEventListener('click', () => {
-            const code = discountInput.value.trim().toUpperCase();
-            if (code === 'SAVE15') {
-                discount = subtotal * 0.15;
-                discountMsg.textContent = 'Coupon applied successfully!';
-                discountMsg.style.color = 'green';
-                discountAmountEl.textContent = '-$' + discount.toFixed(2);
-            } else {
-                discountMsg.textContent = 'Invalid coupon code.';
-                discountMsg.style.color = 'red';
-            }
-            updateTotal();
-        });
+                shippingRadios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        if (e.target.value === 'express') {
+                            shipping = 10;
+                            shippingCostEl.textContent = '$10.00';
+                        } else {
+                            shipping = 0;
+                            shippingCostEl.textContent = '$0.00';
+                        }
+                        updateTotal();
+                    });
+                });
 
-        document.getElementById('checkout-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Payment processed successfully!');
-        });
-    </script>
+                applyDiscountBtn.addEventListener('click', () => {
+                    const code = discountInput.value.trim().toUpperCase();
+                    if (code === 'SAVE15') {
+                        discount = subtotal * 0.15;
+                        discountMsg.textContent = 'Coupon applied successfully!';
+                        discountMsg.style.color = 'green';
+                        discountAmountEl.textContent = '-$' + discount.toFixed(2);
+                    } else if (code === 'WELCOME10') {
+                        if (subtotal >= 50) {
+                            discount = 10.00;
+                            discountMsg.textContent = 'Coupon applied successfully!';
+                            discountMsg.style.color = 'green';
+                            discountAmountEl.textContent = '-$' + discount.toFixed(2);
+                        } else {
+                            discount = 0;
+                            discountMsg.textContent = 'Invalid coupon code.';
+                            discountMsg.style.color = 'red';
+                            discountAmountEl.textContent = '-$' + discount.toFixed(2);
+                        }
+                    } else {
+                        discount = 0;
+                        discountMsg.textContent = 'Invalid coupon code.';
+                        discountMsg.style.color = 'red';
+                        discountAmountEl.textContent = '-$' + discount.toFixed(2);
+                    }
+                    updateTotal();
+                });
+
+                document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Payment processed successfully!');
+                });
+            </script>
 
 </body>
 
