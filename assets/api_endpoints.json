@@ -1,0 +1,47 @@
+{
+  "endpoints": {
+    "POST /apply_coupon": {
+      "description": "Validates and applies a discount code to the cart.",
+      "parameters": {
+        "code": "string (e.g., 'SAVE15')"
+      },
+      "responses": {
+        "200": {
+          "discount_amount": "float",
+          "new_total": "float",
+          "message": "Coupon applied successfully"
+        },
+        "400": {
+          "error": "Invalid coupon code"
+        }
+      }
+    },
+    "POST /submit_order": {
+      "description": "Processes the final order payment and shipping.",
+      "parameters": {
+        "user_details": {
+          "name": "string",
+          "email": "string",
+          "address": "string"
+        },
+        "cart_items": [
+          {
+            "product_id": "string",
+            "quantity": "integer"
+          }
+        ],
+        "payment_method": "string (credit_card | paypal)",
+        "shipping_method": "string (standard | express)"
+      },
+      "responses": {
+        "200": {
+          "order_id": "string",
+          "status": "confirmed"
+        },
+        "422": {
+          "error": "Validation Error"
+        }
+      }
+    }
+  }
+}

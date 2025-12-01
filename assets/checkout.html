@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Checkout</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --error-color: #ef4444;
+            --success-color: #22c55e;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .checkout-container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .form-section,
+        .summary-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .radio-option:hover {
+            background-color: #f1f5f9;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            background-color: #e2e8f0;
+        }
+
+        .item-details {
+            flex: 1;
+            margin-left: 1rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+            display: block;
+        }
+
+        .item-price {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .discount-section {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.75rem;
+            display: none;
+        }
+
+        input:invalid+.error-message {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-container">
+        <!-- Left Column: User Details -->
+        <div class="form-section">
+            <h2>Shipping Details</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="fullName" required placeholder="John Doe">
+                    <span class="error-message">Full Name is required.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    <span class="error-message">Please enter a valid email.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Shipping Address</label>
+                    <input type="text" id="address" name="address" required placeholder="123 Main St, City, Country">
+                    <span class="error-message">Shipping Address is required.</span>
+                </div>
+
+                <h3>Shipping Method</h3>
+                <div class="radio-group" id="shipping-methods">
+                    <label class="radio-option">
+                        <input type="radio" name="shipping" value="standard" checked>
+                        <span>Standard Shipping (5-7 days) - Free</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="shipping" value="express">
+                        <span>Express Shipping (1-2 days) - $10.00</span>
+                    </label>
+                </div>
+
+                <h3>Payment Method</h3>
+                <div class="radio-group" id="payment-methods">
+                    <label class="radio-option">
+                        <input type="radio" name="payment" value="credit_card" checked>
+                        <span>Credit Card</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="payment" value="paypal">
+                        <span>PayPal</span>
+                    </label>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Column: Cart & Summary -->
+        <div class="summary-section">
+            <h2>Order Summary</h2>
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="https://via.placeholder.com/60" alt="Product 1">
+                    <div class="item-details">
+                        <span class="item-name">Premium Wireless Headphones</span>
+                        <span class="item-price">$250.00</span>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="https://via.placeholder.com/60" alt="Product 2">
+                    <div class="item-details">
+                        <span class="item-name">Ergonomic Mouse</span>
+                        <span class="item-price">$85.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="discount-section">
+                <input type="text" id="discount-code" placeholder="Discount Code">
+                <button type="button" class="btn-secondary" id="apply-discount">Apply</button>
+            </div>
+            <div id="discount-message" style="font-size: 0.875rem; margin-top: -10px;"></div>
+
+            <div class="totals">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$335.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Shipping</span>
+                    <span id="shipping-cost">$0.00</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: var(--success-color);">
+                    <span>Discount</span>
+                    <span id="discount-amount">-$0.00</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.25rem; margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <span>Total</span>
+                    <span id="total-amount">$335.00</span>
+                </div>
+            </div>
+
+            <button type="submit" form="checkout-form" class="btn-primary" id="pay-now">Pay Now $335.00</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple logic to make the page interactive for testing
+        const subtotal = 335.00;
+        let shipping = 0;
+        let discount = 0;
+
+        const shippingRadios = document.querySelectorAll('input[name="shipping"]');
+        const shippingCostEl = document.getElementById('shipping-cost');
+        const totalEl = document.getElementById('total-amount');
+        const payBtn = document.getElementById('pay-now');
+        const discountInput = document.getElementById('discount-code');
+        const applyDiscountBtn = document.getElementById('apply-discount');
+        const discountMsg = document.getElementById('discount-message');
+        const discountAmountEl = document.getElementById('discount-amount');
+
+        function updateTotal() {
+            const total = subtotal + shipping - discount;
+            totalEl.textContent = '$' + total.toFixed(2);
+            payBtn.textContent = 'Pay Now $' + total.toFixed(2);
+        }
+
+        shippingRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'express') {
+                    shipping = 10;
+                    shippingCostEl.textContent = '$10.00';
+                } else {
+                    shipping = 0;
+                    shippingCostEl.textContent = '$0.00';
+                }
+                updateTotal();
+            });
+        });
+
+        applyDiscountBtn.addEventListener('click', () => {
+            const code = discountInput.value.trim().toUpperCase();
+            if (code === 'SAVE15') {
+                discount = subtotal * 0.15;
+                discountMsg.textContent = 'Coupon applied successfully!';
+                discountMsg.style.color = 'green';
+                discountAmountEl.textContent = '-$' + discount.toFixed(2);
+            } else {
+                discountMsg.textContent = 'Invalid coupon code.';
+                discountMsg.style.color = 'red';
+            }
+            updateTotal();
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Payment processed successfully!');
+        });
+    </script>
+
+</body>
+
+</html>

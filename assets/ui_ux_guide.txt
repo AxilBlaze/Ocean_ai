@@ -1,0 +1,28 @@
+UI/UX Guidelines for Luxe Checkout
+
+1. Color Palette
+   - Primary Action Buttons: #6366f1 (Indigo-500). Hover state: #4f46e5 (Indigo-600).
+   - Background: #f8fafc (Slate-50).
+   - Text: #1e293b (Slate-800).
+   - Error Messages: #ef4444 (Red-500).
+   - Success Messages: #22c55e (Green-500).
+
+2. Typography
+   - Font Family: 'Inter', sans-serif.
+   - Headings: Bold, Dark Slate.
+   - Body Text: Regular, Slate-600 for secondary text.
+
+3. Form Behavior
+   - Validation: Real-time validation where possible.
+   - Error States: Input border turns red (#ef4444) and error message appears below the field.
+   - Focus States: Inputs should have a subtle ring/shadow on focus (Indigo-100).
+
+4. Interactive Elements
+   - Buttons: Must have a pointer cursor.
+   - Radio Buttons: clearly selected state.
+   - "Pay Now" Button: Should dynamically update to show the total amount.
+
+5. Accessibility
+   - All inputs must have associated labels.
+   - Color contrast must meet WCAG AA standards.
+   - Keyboard navigation should be supported.

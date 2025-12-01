@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Environment variables
 .env
 .env.local
@@ -40,3 +41,47 @@ temp_api_uploads/
 # IDEs
 .vscode/
 .idea/
+=======
+# Environment variables
+.env
+.env.local
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Streamlit
+.streamlit/
+
+# ChromaDB
+chroma_db/
+temp_uploads/
+temp_api_uploads/
+
+# IDEs
+.vscode/
+.idea/
+>>>>>>> 6b810d1da8c3350a3388d7244bf4188716d5383f
